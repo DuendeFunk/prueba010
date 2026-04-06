@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DUENDEFUNK - MIXTAPE PLAYER</title>
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Teko:wght@600&family=Permanent+Marker&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <main class="player-wrapper">
+        <div class="walkman-body">
+            
+            <!-- Walkman Branding / Clips -->
+            <div class="wm-top-clip">
+                <div class="wm-brand">STREET-STEREO <span>WATER RESISTANT</span></div>
+                <div class="headphone-jack"></div>
+            </div>
+
+            <!-- Tape Door (Transparent Window) -->
+            <div class="tape-door">
+                
+                <div class="door-frame">
+                    <div class="tape-window">
+                        <!-- Youtube Video as the Tape -->
+                        <iframe src="https://www.youtube.com/embed/G66_1v7-S6s?enablejsapi=1&autoplay=0&controls=1&modestbranding=1&rel=0" frameborder="0" allowfullscreen></iframe>
+                    </div>
+                </div>
+                
+                <!-- Cassette Sticker -->
+                <div class="cassette-sticker">
+                    <h2>LUZ DEL ALBA</h2>
+                    <p>ARTIST: DUENDEFUNK</p>
+                    <p class="marker-font">SIDE A</p>
+                </div>
+                
+                <!-- Tip Jar Alias displayed as a digital dial or sticker -->
+                <div class="alias-sticker" id="alias-text">
+                    repartobuenaonda
+                </div>
+            </div>
+            
+            <!-- Battery & Details -->
+            <div class="wm-details">
+                <div class="battery-led"></div>
+                <span class="batt-text">BATT</span>
+                <span class="dir-text">DIR ◀ ▶</span>
+            </div>
+
+            <!-- Mechanical Buttons -->
+            <div class="mech-buttons">
+                <!-- Buttons represent the links -->
+                <a href="https://www.tiktok.com/@duendefunk11" target="_blank" class="m-btn btn-black">
+                    <div class="m-icon"><i class="fa-solid fa-backward-step"></i></div>
+                    <span class="m-label">TIKTOK</span>
+                </a>
+                
+                <a href="https://www.instagram.com/duendefunk/" target="_blank" class="m-btn btn-black">
+                    <div class="m-icon"><i class="fa-solid fa-forward-step"></i></div>
+                    <span class="m-label">INSTA</span>
+                </a>
+
+                <a href="https://www.youtube.com/@DUENDEFUNK-11-11" target="_blank" class="m-btn btn-play">
+                    <div class="m-icon"><i class="fa-solid fa-play"></i></div>
+                    <span class="m-label">YOUTUBE</span>
+                </a>
+                
+                <!-- Tip Button -->
+                <div class="m-btn btn-eject" id="tip-btn">
+                    <div class="m-icon"><i class="fa-solid fa-eject"></i></div>
+                    <span class="m-label">GORRA</span>
+                </div>
+            </div>
+
+            <!-- Profile image as an attached keychain or stamp on the player -->
+            <div class="wm-profile-stamp">
+                <div class="stamp-pic">
+                    <img src="https://raw.githubusercontent.com/DuendeFunk/Links/main/duendefunk.png" alt="DF">
+                </div>
+            </div>
+
+            <div class="wm-footer">
+                DESIGN Y DEV: <a href="https://www.juanmartinbarrientos.com" target="_blank">JMB</a>
+            </div>
+
+        </div>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>

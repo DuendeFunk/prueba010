@@ -1,0 +1,171 @@
+:root {
+    --chassis-main: #18191a;
+    --chassis-dark: #0f1011;
+    --chassis-light: #2c2f33;
+    --door-border: #33383d;
+    --btn-black: #08090a;
+    --btn-edge: #42464d;
+    --btn-play: #c21a1a;
+    --btn-eject: #1f6bc2;  /* changed eject to blue for contrast */
+    --sticker-bg: #dfdfdf;
+    --text-white: #ffffff;
+    --text-dim: #888;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent;}
+body { display: flex; justify-content: center; align-items: center; min-height: 100vh; background: #050505; font-family: 'Share Tech Mono', monospace; padding: 10px; margin:0; }
+
+/* Wrapper for shadows */
+.player-wrapper {
+    width: 100%; max-width: 420px;
+    filter: drop-shadow(0 20px 30px rgba(0,0,0,1)) drop-shadow(0 0 10px rgba(255,255,255,0.02));
+}
+
+/* Walkman Body */
+.walkman-body {
+    background: linear-gradient(180deg, var(--chassis-light), var(--chassis-main) 20%, var(--chassis-dark));
+    border-radius: 12px;
+    padding: 15px;
+    border: 1px solid #111;
+    border-top: 2px solid #444; border-left: 2px solid #444;
+    position: relative;
+    box-shadow: inset 0 0 50px rgba(0,0,0,0.8);
+    overflow: hidden;
+}
+
+/* Rugged Side Grips via repeating linear background on body edges */
+.walkman-body::before, .walkman-body::after {
+    content:''; position: absolute; top:0; bottom:0; width: 8px; z-index: 10;
+    background: repeating-linear-gradient(0deg, #111, #111 6px, #222 6px, #222 12px);
+    box-shadow: inset 2px 0 5px rgba(0,0,0,0.5);
+}
+.walkman-body::before { left: 0; border-right: 1px solid #000;}
+.walkman-body::after { right: 0; border-left: 1px solid #000; box-shadow: inset -2px 0 5px rgba(0,0,0,0.5);}
+
+.wm-top-clip {
+    text-align: center; margin-bottom: 20px;
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 0 15px;
+}
+.wm-brand { font-family: 'Teko', sans-serif; font-size: 2rem; font-weight: bold; color: #ccc; line-height: 0.9; letter-spacing: 2px;}
+.wm-brand span { font-size: 0.75rem; font-family: 'Share Tech Mono', monospace; letter-spacing: 0; display: block; color: var(--text-dim); }
+.headphone-jack { width: 14px; height: 14px; background: #000; border-radius: 50%; border: 2px solid #555; box-shadow: inset 0 0 5px #000; position: relative; }
+.headphone-jack::after { content:''; position:absolute; width:6px; height:6px; background:#111; top:2px; left:2px; border-radius:50%; }
+
+/* Tape Door */
+.tape-door {
+    background: #111;
+    border: 3px solid var(--door-border);
+    border-radius: 10px;
+    padding: 10px;
+    margin: 0 10px 20px 10px;
+    position: relative;
+    box-shadow: inset 0 5px 15px rgba(0,0,0,1), 0 5px 10px rgba(0,0,0,0.5);
+    /* The door opening effect class */
+    transform-origin: bottom;
+    transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    z-index: 5;
+}
+.tape-door.open {
+    transform: perspective(800px) rotateX(-25deg);
+    box-shadow: inset 0 5px 15px rgba(0,0,0,1), 0 15px 30px rgba(0,0,0,0.9);
+}
+
+.tape-window {
+    width: 100%; aspect-ratio: 16/9; background: #000;
+    border-radius: 5px; overflow: hidden;
+    /* Simulate curved tape glass */
+    box-shadow: inset 0 0 20px rgba(0,0,0,1), 0 0 0 2px #222;
+}
+.tape-window iframe { width: 100%; height: 100%; filter: contrast(1.1); }
+
+/* Tape Sticker */
+.cassette-sticker {
+    background: var(--sticker-bg);
+    margin: 15px 5px 5px 5px; border-radius: 5px;
+    padding: 10px; color: #111;
+    border: 1px solid #aaa;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.5);
+    background-image: repeating-linear-gradient(0deg, transparent, transparent 15px, rgba(0,0,0,0.05) 15px, rgba(0,0,0,0.05) 16px);
+    position: relative;
+}
+.cassette-sticker h2 { font-family: 'Teko', sans-serif; font-size: 1.8rem; letter-spacing: 1px; line-height: 1;}
+.cassette-sticker p { font-size: 0.75rem; font-weight: bold; }
+.marker-font { font-family: 'Permanent Marker', cursive; font-size: 1.4rem !important; color: #d00; position: absolute; right: 15px; bottom: 15px; transform: rotate(-5deg); }
+
+/* Alias Sticker / Label */
+.alias-sticker {
+    background: #000; color: #fff; padding: 6px;
+    font-size: 0.95rem; text-align: center; border: 2px dashed #444; border-radius: 4px;
+    margin: 10px 5px 0 5px; word-break: break-all;
+    transition: all 0.2s;
+}
+
+/* Battery LED */
+.wm-details {
+    display: flex; gap: 5px; align-items: center; margin: 0 20px 10px 20px;
+}
+.battery-led {
+    width: 10px; height: 10px; border-radius: 50%;
+    background: #f00; box-shadow: 0 0 5px #f00, inset 0 0 2px #fff;
+    animation: batt-pulse 2s infinite alternate;
+}
+@keyframes batt-pulse { 0% { opacity: 0.5; } 100% { opacity: 1; } }
+.batt-text { font-size: 0.7rem; color: #888; font-weight: bold;}
+.dir-text { font-size: 0.8rem; color: #888; font-weight: bold; margin-left: auto; letter-spacing: 2px; }
+
+/* Mechanical Push Buttons */
+.mech-buttons {
+    display: flex; gap: 8px; justify-content: space-between;
+    padding: 0 15px; margin-bottom: 25px;
+    position: relative; z-index: 5;
+}
+
+.m-btn {
+    flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: flex-end;
+    background: #222; text-decoration: none; border-radius: 6px;
+    height: 75px; position: relative; cursor: pointer;
+    border-top: 3px solid var(--btn-edge);
+    border-bottom: 6px solid #000;
+    box-shadow: 0 6px 12px rgba(0,0,0,0.8), inset 0 2px 2px rgba(255,255,255,0.1);
+    transition: all 0.1s;
+    overflow: hidden;
+}
+
+/* Active State (Button pressed in) */
+.m-btn:active, .m-btn.pressed {
+    border-bottom: 2px solid #000;
+    transform: translateY(4px);
+    box-shadow: 0 2px 4px rgba(0,0,0,0.8), inset 0 4px 6px rgba(0,0,0,0.8);
+}
+
+.m-btn::after {
+    /* Ribged texture on the buttons */
+    content: ''; position: absolute; bottom: 0; left: 0; width: 100%; height: 25px;
+    background: repeating-linear-gradient(90deg, transparent, transparent 3px, rgba(0,0,0,0.4) 3px, rgba(0,0,0,0.4) 6px);
+}
+
+.m-icon { font-size: 1.3rem; color: #fff; margin-bottom: auto; margin-top: 12px; z-index: 2; }
+.m-label { font-size: 0.65rem; color: #aaa; margin-bottom: 15px; z-index: 2; font-weight:bold; }
+
+/* Specific Button Colors */
+.btn-play { background: var(--btn-play); border-top-color: #ff5555;}
+.btn-eject { background: var(--btn-eject); border-top-color: #55aaff;}
+.btn-play .m-label, .btn-eject .m-label { color: #fff; text-shadow: 0 1px 2px #000; }
+
+/* Stamp/Profile Badge */
+.wm-profile-stamp {
+    position: absolute; bottom: 70px; left: -10px;
+    width: 65px; height: 65px; border-radius: 50%;
+    border: 3px solid #ccc; background: #000;
+    box-shadow: 0 5px 10px rgba(0,0,0,0.8);
+    transform: rotate(-10deg); overflow: hidden;
+    z-index: 10;
+}
+.wm-profile-stamp img { width: 100%; height: 100%; object-fit: cover; filter: grayscale(1) contrast(1.2); }
+
+/* Footer */
+.wm-footer {
+    text-align: right; color: #555; font-size: 0.65rem; margin-top: 10px; margin-right: 15px; font-weight: bold; position: relative; z-index: 5;
+}
+.wm-footer a { color: #777; text-decoration: none; }
